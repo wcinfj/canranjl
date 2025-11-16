@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王灿 - 个人简历</title>
+    <style>
+        /* CSS变量定义 */
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #dbeafe;
+            --secondary-color: #7c3aed;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 0.75rem;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3b82f6;
+            --primary-light: #1e3a8a;
+            --secondary-color: #8b5cf6;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --border-color: #374151;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* 容器 */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* 导航栏 - 移动端优化 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-primary);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0.75rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle, .print-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover, .print-btn:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Hero 区域 - 移动端优化 */
+        .hero {
+            padding: 100px 0 60px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-light);
+            margin: 0 auto 1.5rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .skill-tag {
+            background: var(--bg-secondary);
+            padding: 0.5rem 0.875rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        /* 主要内容区域 */
+        section {
+            padding: 3rem 0;
+        }
+
+        section:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* 亮点成果区 */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .highlight-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .highlight-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1rem;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .highlight-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .highlight-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Tabs 组件 - 移动端优化 */
+        .tabs {
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .tab-headers {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .tab-headers::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-header {
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition);
+            flex: 1;
+            text-align: center;
+            white-space: nowrap;
+            min-width: 120px;
+        }
+
+        .tab-header.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            background: var(--bg-primary);
+        }
+
+        .tab-content {
+            padding: 1.5rem;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 时间线经历 */
+        .timeline {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 3px solid var(--bg-primary);
+        }
+
+        .timeline-date {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-size: 1.125rem;
+        }
+
+        .timeline-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .timeline-description {
+            color: var(--text-primary);
+        }
+
+        .timeline-description p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 证书展示区 */
+        .certificates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .certificate-item {
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .certificate-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .certificate-image {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .certificate-name {
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* 介绍卡片 */
+        .intro-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .intro-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .intro-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .intro-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .intro-content {
+            padding: 1.25rem;
+        }
+
+        .intro-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .intro-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* 技能矩阵 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.125rem;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-item {
+            background: var(--bg-secondary);
+            padding: 0.5rem 0.875rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* 教育背景 */
+        .education-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .education-degree {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .education-school {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .education-period {
+            color: var(--text-secondary);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--bg-secondary);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-color);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 响应式设计 - 移动优先 */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                border-top: 1px solid var(--border-color);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .nav-links a {
+                padding: 0.75rem 1rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .tab-headers {
+                flex-direction: column;
+            }
+
+            .tab-header {
+                text-align: left;
+                min-width: auto;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .certificates {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .intro-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .container {
+                padding: 0 2rem;
+            }
+
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .certificates {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+
+            .intro-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 打印样式 */
+        @media print {
+            .navbar, .theme-toggle, .print-btn, .mobile-menu-btn, .back-to-top {
+                display: none !important;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            section {
+                padding: 1rem 0;
+                break-inside: avoid;
+            }
+
+            .btn {
+                display: none;
+            }
+
+            .skill-tags, .certificates, .intro-cards {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">王灿</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a href="#about">关于</a>
+                <a href="#experience">经历</a>
+                <a href="#skills">技能</a>
+                <a href="#education">教育</a>
+                <button class="theme-toggle" id="themeToggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="print-btn" onclick="window.print()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                        <path d="M6 14h12v8H6z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="container">
+            <img src="证件照.jpg" alt="王灿" class="profile-image" loading="lazy">
+            <h1>王灿</h1>
+            <p class="hero-subtitle">T型数字康复人才 | 认证AI能力者 | 细节控的桥梁搭建师</p>
+            
+            <div class="contact-buttons">
+                <a href="tel:19872215405" class="btn btn-primary">📞 19872215405</a>
+                <a href="https://github.com/WCINFJ" target="_blank" class="btn btn-secondary">💻 GitHub</a>
+            </div>
+
+            <div class="skill-tags">
+                <span class="skill-tag">INSJ</span>
+                <span class="skill-tag">T型数字康复人才</span>
+                <span class="skill-tag">认证AI能力者</span>
+                <span class="skill-tag">细节控的桥梁搭建师</span>
+                <span class="skill-tag">团队催化剂</span>
+                <span class="skill-tag">非遗爱好者</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="highlights">
+        <div class="container">
+            <h2 class="section-title">亮点成果</h2>
+            <div class="highlights">
+                <div class="highlight-card">
+                    <div class="highlight-icon">📚</div>
+                    <h3 class="highlight-title">知识库构建</h3>
+                    <p class="highlight-description">运用Obsidian构建个人知识库，管理13000+知识点、80w+字内容</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🤖</div>
+                    <h3 class="highlight-title">AI能力认证</h3>
+                    <p class="highlight-description">获得多项AI相关证书，掌握提示词工程与AI工具应用</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">💼</div>
+                    <h3 class="highlight-title">销售实践</h3>
+                    <p class="highlight-description">通过销售实习锻炼沟通能力，扩展人脉网络与机会渠道</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🚀</div>
+                    <h3 class="highlight-title">社区成长</h3>
+                    <p class="highlight-description">在浪尖儿社区系统学习AI技术、知识管理及大学规划方法</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">工作经历</h2>
+            
+            <div class="tabs">
+                <div class="tab-headers">
+                    <button class="tab-header active" data-tab="work">工作/实习</button>
+                    <button class="tab-header" data-tab="community">社区经历</button>
+                    <button class="tab-header" data-tab="certificates">AI证书</button>
+                </div>
+                
+                <div class="tab-content">
+                    <div class="tab-pane active" id="work-tab">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">2025年 - 至今</div>
+                                <h3 class="timeline-title">四川星辰科技</h3>
+                                <div class="timeline-subtitle">销售实习生</div>
+                                <div class="timeline-description">
+                                    <p>• 负责客户对接与销售任务，锻炼胆量与表达能力，成功接触多元客户群体</p>
+                                    <p>• 提升销售技巧与人脉资源，通过高上限销售场景扩展业务机会</p>
+                                    <p>• 为后续职业发展奠定坚实基础</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="intro-cards">
+                            <div class="intro-card">
+                                <img src="一搏简化简介.jpg" alt="一搏简介" class="intro-image" loading="lazy">
+                                <div class="intro-content">
+                                    <h3 class="intro-title">陈一博导师</h3>
+                                    <p class="intro-text">四川星辰科技核心成员，带领我进入销售领域，提升表达与沟通能力。</p>
+                                </div>
+                            </div>
+                            <div class="intro-card">
+                                <img src="一搏股东故事.jpg" alt="一搏股东故事" class="intro-image" loading="lazy">
+                                <div class="intro-content">
+                                    <h3 class="intro-title">星辰科技背景</h3>
+                                    <p class="intro-text">可靠的企业平台，提供高质量的实习机会与职业发展路径。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane" id="community-tab">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">2025年7月 – 至今</div>
+                                <h3 class="timeline-title">浪尖儿社区</h3>
+                                <div class="timeline-subtitle">成员与学习者</div>
+                                <div class="timeline-description">
+                                    <p>• 参与多位优秀学长学姐主导的赋能项目，系统学习AI技术、知识管理及大学规划方法</p>
+                                    <p>• 跟着浩源学长学习，快速祛魅大学，提高认知水平，制作、美化PPT</p>
+                                    <p>• 通过莫渊学长指导，掌握AI视野框架与提示词工程，取得阿里云AI训练师认证，实现学习场景AI化提效</p>
+                                    <p>• 跟随张锡峰学长实践AI工具集成，优化电脑系统与工作流，安装并应用Snipaste、Listary等效率工具</p>
+                                    <p>• 在大川学长带领下构建Obsidian个人知识体系，实现信息的高效管理与复用</p>
+                                    <p>• 通过陈一博学长引入销售实践，显著提升表达能力和职业胆识，扩展人际网络与机会渠道</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="intro-cards">
+                            <div class="intro-card">
+                                <img src="浩源成就1.jpg" alt="浩源成就" class="intro-image" loading="lazy">
+                                <div class="intro-content">
+                                    <h3 class="intro-title">浩源导师</h3>
+                                    <p class="intro-text">浪尖儿社区核心成员，帮助我提高认知，快速适应大学生活并制定合理规划。</p>
+                                </div>
+                            </div>
+                            <div class="intro-card">
+                                <img src="浩源成就2.jpg" alt="浩源成就" class="intro-image" loading="lazy">
+                                <div class="intro-content">
+                                    <h3 class="intro-title">浪尖儿社区</h3>
+                                    <p class="intro-text">汇聚优秀学长学姐的赋能平台，提供高质量的学习资源与成长机会。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane" id="certificates-tab">
+                        <div class="certificates">
+                            <div class="certificate-item">
+                                <img src="rag.png" alt="RAG证书" class="certificate-image" loading="lazy">
+                                <div class="certificate-name">RAG证书</div>
+                            </div>
+                            <div class="certificate-item">
+                                <img src="内容生成力.png" alt="内容生成力证书" class="certificate-image" loading="lazy">
+                                <div class="certificate-name">内容生成力证书</div>
+                            </div>
+                            <div class="certificate-item">
+                                <img src="人工智能训练师（初级）.jpg" alt="AI训练师初级" class="certificate-image" loading="lazy">
+                                <div class="certificate-name">AI训练师(初级)</div>
+                            </div>
+                            <div class="certificate-item">
+                                <img src="人工智能训练师（高级）.jpg" alt="AI训练师高级" class="certificate-image" loading="lazy">
+                                <div class="certificate-name">AI训练师(高级)</div>
+                            </div>
+                            <div class="certificate-item">
+                                <img src="智能体应用.png" alt="智能体应用证书" class="certificate-image" loading="lazy">
+                                <div class="certificate-name">智能体应用证书</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">专业技能</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>AI与数字技术</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">AI提示词工程</span>
+                        <span class="skill-item">GPT应用</span>
+                        <span class="skill-item">AI学习私教搭建</span>
+                        <span class="skill-item">效率工具集成</span>
+                        <span class="skill-item">Snipaste</span>
+                        <span class="skill-item">Listary</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>知识管理</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Obsidian</span>
+                        <span class="skill-item">Markdown</span>
+                        <span class="skill-item">个人知识库构建</span>
+                        <span class="skill-item">信息检索优化</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>版本控制</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">GitHub</span>
+                        <span class="skill-item">代码版本管理</span>
+                        <span class="skill-item">项目协作</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>销售与沟通</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">客户沟通</span>
+                        <span class="skill-item">销售技巧</span>
+                        <span class="skill-item">团队协作</span>
+                        <span class="skill-item">市场洞察</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>综合能力</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">心理咨询基础</span>
+                        <span class="skill-item">水晶疗愈</span>
+                        <span class="skill-item">学业规划</span>
+                        <span class="skill-item">职业规划</span>
+                        <span class="skill-item">细节把控</span>
+                        <span class="skill-item">团队催化</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">教育背景</h2>
+            
+            <div class="education-card">
+                <div class="education-degree">康复治疗专业</div>
+                <div class="education-school">湖北职业技术学院</div>
+                <div class="education-period">2025年9月 - 2028年7月</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 王灿 - 个人简历</p>
+            <p>📞 19872215405 | 💻 github.com/WCINFJ</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </div>
+
+    <script>
+        // 简历数据
+        const resume = {
+            name: "王灿",
+            title: "T型数字康复人才 | 认证AI能力者 | 细节控的桥梁搭建师",
+            contact: {
+                phone: "19872215405",
+                github: "github.com/WCINFJ"
+            },
+            tags: [
+                "INSJ",
+                "T型数字康复人才",
+                "认证AI能力者",
+                "细节控的桥梁搭建师",
+                "团队催化剂",
+                "非遗爱好者"
+            ],
+            highlights: [
+                {
+                    icon: "📚",
+                    title: "知识库构建",
+                    description: "运用Obsidian构建个人知识库，管理13000+知识点、80w+字内容"
+                },
+                {
+                    icon: "🤖",
+                    title: "AI能力认证",
+                    description: "获得多项AI相关证书，掌握提示词工程与AI工具应用"
+                },
+                {
+                    icon: "💼",
+                    title: "销售实践",
+                    description: "通过销售实习锻炼沟通能力，扩展人脉网络与机会渠道"
+                },
+                {
+                    icon: "🚀",
+                    title: "社区成长",
+                    description: "在浪尖儿社区系统学习AI技术、知识管理及大学规划方法"
+                }
+            ],
+            experience: {
+                work: [
+                    {
+                        date: "2025年 - 至今",
+                        title: "四川星辰科技",
+                        subtitle: "销售实习生",
+                        description: [
+                            "负责客户对接与销售任务，锻炼胆量与表达能力，成功接触多元客户群体",
+                            "提升销售技巧与人脉资源，通过高上限销售场景扩展业务机会",
+                            "为后续职业发展奠定坚实基础"
+                        ]
+                    }
+                ],
+                community: [
+                    {
+                        date: "2025年7月 – 至今",
+                        title: "浪尖儿社区",
+                        subtitle: "成员与学习者",
+                        description: [
+                            "参与多位优秀学长学姐主导的赋能项目，系统学习AI技术、知识管理及大学规划方法",
+                            "跟着浩源学长学习，快速祛魅大学，提高认知水平，制作、美化PPT",
+                            "通过莫渊学长指导，掌握AI视野框架与提示词工程，取得阿里云AI训练师认证，实现学习场景AI化提效",
+                            "跟随张锡峰学长实践AI工具集成，优化电脑系统与工作流，安装并应用Snipaste、Listary等效率工具",
+                            "在大川学长带领下构建Obsidian个人知识体系，实现信息的高效管理与复用",
+                            "通过陈一博学长引入销售实践，显著提升表达能力和职业胆识，扩展人际网络与机会渠道"
+                        ]
+                    }
+                ]
+            },
+            skills: {
+                "AI与数字技术": [
+                    "AI提示词工程", "GPT应用", "AI学习私教搭建", "效率工具集成", "Snipaste", "Listary"
+                ],
+                "知识管理": [
+                    "Obsidian", "Markdown", "个人知识库构建", "信息检索优化"
+                ],
+                "版本控制": [
+                    "GitHub", "代码版本管理", "项目协作"
+                ],
+                "销售与沟通": [
+                    "客户沟通", "销售技巧", "团队协作", "市场洞察"
+                ],
+                "综合能力": [
+                    "心理咨询基础", "水晶疗愈", "学业规划", "职业规划", "细节把控", "团队催化"
+                ]
+            },
+            education: {
+                degree: "康复治疗专业",
+                school: "湖北职业技术学院",
+                period: "2025年9月 - 2028年7月"
+            }
+        };
+
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 点击导航链接后关闭移动菜单
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 主题切换
+        const themeToggle = document.getElementById('themeToggle');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        
+        // 检查本地存储的主题偏好
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Tab 切换功能
+        document.querySelectorAll('.tab-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const tabId = header.getAttribute('data-tab');
+                
+                // 更新激活的 tab header
+                document.querySelectorAll('.tab-header').forEach(h => h.classList.remove('active'));
+                header.classList.add('active');
+                
+                // 显示对应的 tab content
+                document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'var(--bg-primary)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'var(--bg-primary)';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+
+        // 返回顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 图片懒加载
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // 打印样式优化
+        window.addEventListener('beforeprint', () => {
+            document.body.classList.add('printing');
+        });
+
+        window.addEventListener('afterprint', () => {
+            document.body.classList.remove('printing');
+        });
+    </script>
+</body>
+</html>
